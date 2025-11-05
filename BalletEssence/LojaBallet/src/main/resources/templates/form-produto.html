@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:if="${produto.id == null}">Ballet Essence - Novo Produto</title>
+    <title th:if="${produto.id != null}">Ballet Essence - Editar Produto</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <style>
+        /* (Seu CSS rosa) */
+        h1, h4 { color: #C71585; }
+        .btn-rosa-primary { background-color: #DB7093; border-color: #DB7093; color: #fff; }
+        .btn-rosa-primary:hover { background-color: #C71585; border-color: #C71585; color: #fff; }
+        .btn-rosa-secondary { background-color: #fdeaf0; border-color: #fdeaf0; color: #555; }
+        .btn-rosa-secondary:hover { background-color: #fadce7; border-color: #fadce7; color: #333; }
+
+        /* Ajuste de estilo para o Select2 */
+        .select2-container--default .select2-selection--single {
+            height: calc(3.5rem + 2px); padding: .75rem 1.25rem;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 2.1rem;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: calc(3.5rem + 2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h1 th:if="${produto.id == null}">Cadastrar Novo Produto</h1>
+    <h1 th:if="${produto.id != null}">Editar Produto</h1>
+    <hr>
+
+    <form th:action="@{/produtos/salvar}" th:object="${produto}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome do Produto</label>
+            <select class="form-select" id="nome" th:field="*{nome}" required>
+                <option value="Collant Rosa Manga Longa" data-material="90% Poliamida, 10% Elastano.">Collant Rosa Manga Longa</option>
+                <option value="Collant Rosa Regata com Tule" data-material="Poliamida com tule elástico.">Collant Rosa Regata com Tule</option>
+                <option value="Collant Rosa Canelado" data-material="92% Poliéster, 8% Elastano.">Collant Rosa Canelado</option>
+                <option value="Collant Branco Clássico" data-material="90% Poliamida, 10% Elastano.">Collant Branco Clássico</option>
+                <option value="Collant Preto Profissional" data-material="Poliamida de alta compressão.">Collant Preto Profissional</option>
+                <option value="Collant Infantil Azul Claro" data-material="Poliamida com elastano.">Collant Infantil Azul Claro</option>
+                <option value="Collant Vermelho com Tule" data-material="Poliamida com tule elástico.">Collant Vermelho com Tule</option>
+                <option value="Saia de Tule Branca Curta" data-material="Tule de poliéster.">Saia de Tule Branca Curta</option>
+                <option value="Saia de Tule Rosa Longa" data-material="Tule fino de poliamida.">Saia de Tule Rosa Longa</option>
+                <option value="Saia Preta com Amarração" data-material="Crepe leve com elastano.">Saia Preta com Amarração</option>
+                <option value="Saia Infantil de Tule Lilás" data-material="Tule sintético macio.">Saia Infantil de Tule Lilás</option>
+                <option value="Polaina Rosa Bebê" data-material="Acrílico macio com elastano.">Polaina Rosa Bebê</option>
+                <option value="Polaina Preta Longa" data-material="Lã acrílica elástica.">Polaina Preta Longa</option>
+                <option value="Macacão Preto de Aquecimento" data-material="Malha leve de algodão com elastano.">Macacão Preto de Aquecimento</option>
+                <option value="Macacão Cinza Canelado" data-material="Viscolycra elástica.">Macacão Cinza Canelado</option>
+                <option value="Short Rosa de Ensaio" data-material="Poliéster e elastano.">Short Rosa de Ensaio</option>
+                <option value="Short Preto de Aquecimento" data-material="Algodão com elastano.">Short Preto de Aquecimento</option>
+                <option value="Top de Ballet Branco" data-material="Poliamida e elastano.">Top de Ballet Branco</option>
+                <option value="Top Rosa com Tule" data-material="Poliamida e tule elástico.">Top Rosa com Tule</option>
+                <option value="Top Preto Canelado" data-material="Malha canelada de algodão.">Top Preto Canelado</option>
+                <option value="Meia-Calça Rosê Ballet" data-material="85% Poliamida, 15% Elastano.">Meia-Calça Rosê Ballet</option>
+                <option value="Meia-Calça Preta" data-material="Poliamida opaca.">Meia-Calça Preta</option>
+                <option value="Meia-Calça Infantil Rosa" data-material="Poliamida e elastano suave.">Meia-Calça Infantil Rosa</option>
+                <option value="Meia Soquete Ballet Branca" data-material="Algodão penteado com elastano.">Meia Soquete Ballet Branca</option>
+                <option value="Meia Sapatilha Antiderrapante" data-material="Algodão com antiderrapante em silicone.">Meia Sapatilha Antiderrapante</option>
+                <option value="Meia Invisível Rosê" data-material="Algodão e poliamida.">Meia Invisível Rosê</option>
+                <option value="Meia de Dedo Aberto" data-material="Algodão respirável.">Meia de Dedo Aberto</option>
+                <option value="Meia 7/8 de Ensaio" data-material="Poliamida elástica.">Meia 7/8 de Ensaio</option>
+                <option value="Sapatilha de Meia-Ponta em Lona Rosê" data-material="Lona de algodão com sola de camurça.">Sapatilha de Meia-Ponta em Lona Rosê</option>
+                <option value="Sapatilha de Ponta Profissional" data-material="Cetim, couro e papelão especial.">Sapatilha de Ponta Profissional</option>
+                <option value="Sapatilha de Ponta Suave" data-material="Cetim e couro flexível.">Sapatilha de Ponta Suave</option>
+                <option value="Sapatilha de Jazz Preta" data-material="Couro sintético flexível.">Sapatilha de Jazz Preta</option>
+                <option value="Sapatilha de Jazz Nude" data-material="Couro ecológico.">Sapatilha de Jazz Nude</option>
+                <option value="Sapatilha Infantil Rosê" data-material="Lona leve e sola de camurça.">Sapatilha Infantil Rosê</option>
+                <option value="Sapatilha Masculina Preta" data-material="Lona e couro.">Sapatilha Masculina Preta</option>
+                <option value="Sapatilha de Dança Contemporânea" data-material="Tecido elástico e camurça.">Sapatilha de Dança Contemporânea</option>
+                <option value="Protetor de Ponta em Silicone" data-material="Silicone médico hipoalergênico.">Protetor de Ponta em Silicone</option>
+                <option value="Protetor de Calcanhar de Gel" data-material="Gel de silicone médico.">Protetor de Calcanhar de Gel</option>
+                <option value="Palmilha Anatômica Ballet" data-material="Espuma e microfibra.">Palmilha Anatômica Ballet</option>
+                <option value="Bolsa de Ballet Rosa" data-material="Nylon resistente e forro em poliéster.">Bolsa de Ballet Rosa</option>
+                <option value="Bolsa de Mão com Glitter" data-material="PVC laminado com zíper metálico.">Bolsa de Mão com Glitter</option>
+                <option value="Mochila Infantil Bailarina" data-material="Poliéster resistente e estampa vinílica.">Mochila Infantil Bailarina</option>
+                <option value="Bolsa de Roda Rosê" data-material="Nylon e cetim.">Bolsa de Roda Rosê</option>
+                <option value="Necessaire Ballet Branca" data-material="PVC transparente.">Necessaire Ballet Branca</option>
+                <option value="Rede para Coque" data-material="Tecido de poliamida elástica.">Rede para Coque</option>
+                <option value="Faixa de Cabelo de Tule Rosa" data-material="Tule e elástico de poliéster.">Faixa de Cabelo de Tule Rosa</option>
+                <option value="Tiara de Strass Bailarina" data-material="Metal leve com cristais de vidro.">Tiara de Strass Bailarina</option>
+                <option value="Elástico para Coque" data-material="Poliéster com borracha interna.">Elástico para Coque</option>
+                <option value="Grampo Dourado para Coque" data-material="Aço niquelado.">Grampo Dourado para Coque</option>
+                <option value="Presilha Laço Rosê" data-material="Cetim e metal.">Presilha Laço Rosê</option>
+                <option value="Faixa de Treino Preta" data-material="Borracha elástica.">Faixa de Treino Preta</option>
+                <option value="Kit de Alongamento Ballet" data-material="Borracha elástica e tecido resistente.">Kit de Alongamento Ballet</option>
+                <option value="Tapete de Alongamento Rosê" data-material="PVC antiderrapante.">Tapete de Alongamento Rosê</option>
+                <option value="Rolo de Liberação Miofascial" data-material="EVA denso.">Rolo de Liberação Miofascial</option>
+                <option value="Bola de Liberação Muscular" data-material="Borracha macia.">Bola de Liberação Muscular</option>
+                <option value="Spray Antisséptico para Sapatilhas" data-material="Solução de álcool etílico, extrato de menta e essência floral.">Spray Antisséptico para Sapatilhas</option>
+                <option value="Talco Refrescante para Pés" data-material="Talco mineral com essência de lavanda.">Talco Refrescante para Pés</option>
+                <option value="Hidratante para Pés de Bailarina" data-material="Base vegetal com óleo de amêndoas e manteiga de karité.">Hidratante para Pés de Bailarina</option>
+                <option value="Desodorante para Sapatilhas" data-material="Extrato cítrico e álcool de cereais.">Desodorante para Sapatilhas</option>
+                <option value="Toalha de Treino Rosa" data-material="100% algodão felpudo.">Toalha de Treino Rosa</option>
+                <option value="Toalha de Mão Ballet Branca" data-material="Algodão felpudo.">Toalha de Mão Ballet Branca</option>
+                <option value="Caderno de Notas Bailarina" data-material="Papel offset 90g e capa laminada.">Caderno de Notas Bailarina</option>
+                <option value="Planner de Aulas Ballet" data-material="Papel reciclado e capa dura.">Planner de Aulas Ballet</option>
+                <option value="Caneca “I Love Ballet”" data-material="Cerâmica resistente.">Caneca “I Love Ballet”</option>
+                <option value="Garrafa Squeeze Bailarina" data-material="Plástico BPA free com tampa rosqueável.">Garrafa Squeeze Bailarina</option>
+                <option value="Chaveiro Mini Sapatilha Rosê" data-material="Cetim e enchimento de fibra sintética.">Chaveiro Mini Sapatilha Rosê</option>
+                <option value="Chaveiro Tutuzinho Rosa" data-material="Tule, fita de cetim e enchimento sintético.">Chaveiro Tutuzinho Rosa</option>
+                <option value="Chaveiro Bailarina Metal" data-material="Liga metálica leve.">Chaveiro Bailarina Metal</option>
+                <option value="Adesivo Decorativo Ballet" data-material="Vinil adesivo.">Adesivo Decorativo Ballet</option>
+                <option value="Poster Decorativo Bailarina" data-material="Papel fotográfico 180g.">Poster Decorativo Bailarina</option>
+                <option value="Quadro Decorativo Ponta" data-material="MDF e vidro.">Quadro Decorativo Ponta</option>
+                <option value="Porta Retrato Temático Ballet" data-material="Resina e vidro.">Porta Retrato Temático Ballet</option>
+                <option value="Tutu Infantil Rosa" data-material="Tule e forro de poliéster.">Tutu Infantil Rosa</option>
+                <option value="Tutu Branco Profissional" data-material="Tule estruturado e cetim.">Tutu Branco Profissional</option>
+                <option value="Tutu Azul Clássico" data-material="Tule e tafetá.">Tutu Azul Clássico</option>
+                <option value="Fantasia Infantil Bailarina Lilás" data-material="Poliéster e tule.">Fantasia Infantil Bailarina Lilás</option>
+                <option value="Fantasia Infantil Cisne Branco" data-material="Tule e cetim.">Fantasia Infantil Cisne Branco</option>
+                <option value="Body Infantil Rosa Claro" data-material="Poliamida e elastano.">Body Infantil Rosa Claro</option>
+                <option value="Body Adulto Preto" data-material="Poliamida de alta elasticidade.">Body Adulto Preto</option>
+                <option value="Camiseta Ballet Branca" data-material="Algodão penteado.">Camiseta Ballet Branca</option>
+                <option value="Camiseta Ballet Rosa" data-material="Algodão leve com elastano.">Camiseta Ballet Rosa</option>
+                <option value="Calça de Aquecimento Preta" data-material="Moletom leve.">Calça de Aquecimento Preta</option>
+                <option value="Calça Jogger Ballet Cinza" data-material="Algodão e poliéster.">Calça Jogger Ballet Cinza</option>
+                <option value="Blusa Cropped Ballet" data-material="Viscolycra elástica.">Blusa Cropped Ballet</option>
+                <option value="Casaco Rosa de Aquecimento" data-material="Lã acrílica macia.">Casaco Rosa de Aquecimento</option>
+                <option value="Jaqueta Ballet Preta" data-material="Nylon e algodão.">Jaqueta Ballet Preta</option>
+                <option value="Cardigã de Treino Rosê" data-material="Viscolycra leve.">Cardigã de Treino Rosê</option>
+                <option value="Top Infantil Bailarina" data-material="Poliamida com elastano.">Top Infantil Bailarina</option>
+                <option value="Blusa Infantil Ballet Dream" data-material="Algodão macio.">Blusa Infantil Ballet Dream</option>
+                <option value="Legging Ballet Preta" data-material="Poliamida com elastano.">Legging Ballet Preta</option>
+                <option value="Legging Rosa Suave" data-material="Poliéster e elastano.">Legging Rosa Suave</option>
+                <option value="Legging Canelada Cinza" data-material="Malha canelada.">Legging Canelada Cinza</option>
+                <option value="Jaqueta Infantil Bailarina" data-material="Nylon e algodão.">Jaqueta Infantil Bailarina</option>
+                <option value="Capa de Chuva Ballet" data-material="PVC transparente.">Capa de Chuva Ballet</option>
+                <option value="Cinto de Alongamento" data-material="Tecido resistente com fivela.">Cinto de Alongamento</option>
+                <option value="Elástico de Alongamento Médio" data-material="Látex elástico.">Elástico de Alongamento Médio</option>
+                <option value="Elástico de Alongamento Forte" data-material="Borracha de alta resistência.">Elástico de Alongamento Forte</option>
+                <option value="Almofada para Ponta" data-material="Espuma e tecido aveludado.">Almofada para Ponta</option>
+                <option value="Tapete Infantil Bailarina" data-material="EVA emborrachado.">Tapete Infantil Bailarina</option>
+                <option value="Porta Sapatilha Transparente" data-material="PVC cristal com zíper.">Porta Sapatilha Transparente</option>
+                <option value="Capa de Collant" data-material="Poliéster leve.">Capa de Collant</option>
+                <option value="Kit Coque Completo" data-material="Poliamida, elástico e rede.">Kit Coque Completo</option>
+                <option value="Pulseira Bailarina Dourada" data-material="Liga metálica com banho dourado.">Pulseira Bailarina Dourada</option>
+                <option value="Colar Pingente Sapatilha" data-material="Metal prateado.">Colar Pingente Sapatilha</option>
+                <option value="Brinco Mini Bailarina" data-material="Aço inoxidável.">Brinco Mini Bailarina</option>
+                <option value="Broche Bailarina" data-material="Metal e esmalte.">Broche Bailarina</option>
+                <option value="Estojo Ballet Rosa" data-material="Tecido Oxford e zíper.">Estojo Ballet Rosa</option>
+                <option value="Lancheira Bailarina" data-material="Tecido térmico e nylon.">Lancheira Bailarina</option>
+                <option value="Porta Garrafa Ballet" data-material="Neoprene isolante.">Porta Garrafa Ballet</option>
+                <option value="Máscara Facial Ballet" data-material="Tecido duplo respirável.">Máscara Facial Ballet</option>
+                <option value="Protetor de Joanete de Gel" data-material="Gel hipoalergênico.">Protetor de Joanete de Gel</option>
+                <option value="Protetor de Dedo de Silicone" data-material="Silicone médico flexível.">Protetor de Dedo de Silicone</option>
+                <option value="Squeeze Infantil Bailarina" data-material="Plástico livre de BPA.">Squeeze Infantil Bailarina</option>
+                <option value="Estojo de Maquiagem Ballet" data-material="Poliéster com divisórias.">Estojo de Maquiagem Ballet</option>
+                <option value="Espelho de Bolsa Bailarina" data-material="Acrílico com capa decorada.">Espelho de Bolsa Bailarina</option>
+                <option value="Chaveiro Metálico Bailarina" data-material="Liga de zinco.">Chaveiro Metálico Bailarina</option>
+                <option value="Adesivo de Sapatilha" data-material="Vinil adesivo.">Adesivo de Sapatilha</option>
+                <option value="Etiqueta Personalizada Ballet" data-material="Vinil impermeável.">Etiqueta Personalizada Ballet</option>
+                <option value="Sacola Reutilizável Ballet" data-material="TNT resistente.">Sacola Reutilizável Ballet</option>
+                <option value="Porta Celular de Pescoço" data-material="PVC e cordão ajustável.">Porta Celular de Pescoço</option>
+                <option value="Pulseira de Identificação Ballet" data-material="Silicone flexível.">Pulseira de Identificação Ballet</option>
+                <option value="Luva de Aquecimento" data-material="Lã acrílica.">Luva de Aquecimento</option>
+                <option value="Cachecol Rosê" data-material="Tricô macio.">Cachecol Rosê</option>
+                <option value="Gorro Ballet Branco" data-material="Lã sintética.">Gorro Ballet Branco</option>
+                <option value="Protetor de Joelhos" data-material="Neoprene acolchoado.">Protetor de Joelhos</option>
+                <option value="Cinta Lombar de Apoio" data-material="Neoprene e velcro.">Cinta Lombar de Apoio</option>
+                <option value="Faixa Lombar Aquecimento" data-material="Tecido térmico ajustável.">Faixa Lombar Aquecimento</option>
+                <option value="Bolsa de Rodinha Ballet" data-material="Nylon reforçado com rodas de silicone.">Bolsa de Rodinha Ballet</option>
+                <option value="Capa de Guarda-Roupa Ballet" data-material="Tecido sintético leve.">Capa de Guarda-Roupa Ballet</option>
+                <option value="Caixa Organizadora Rosa" data-material="Plástico resistente.">Caixa Organizadora Rosa</option>
+                <option value="Cabide Decorado Ballet" data-material="Madeira e fita de cetim.">Cabide Decorado Ballet</option>
+                <option value="Capa para Cabide Transparente" data-material="PVC transparente.">Capa para Cabide Transparente</option>
+                <option value="Marcador de Página Bailarina" data-material="Metal e fita de cetim.">Marcador de Página Bailarina</option>
+                <option value="Livro Diário da Bailarina" data-material="Papel offset e capa dura.">Livro Diário da Bailarina</option>
+                <option value="Agenda Ballet 2025" data-material="Papel reciclado e capa plástica.">Agenda Ballet 2025</option>
+                <option value="Kit Presente Bailarina" data-material="Embalagem decorativa com produtos variados.">Kit Presente Bailarina</option>
+                <option value="Cesta de Presentes Ballet" data-material="Vime e tecido.">Cesta de Presentes Ballet</option>
+                <option value="Pôster Motivacional Ballet" data-material="Papel couche 180g.">Pôster Motivacional Ballet</option>
+                <option value="Vela Aromática Bailarina" data-material="Cera vegetal e essência floral.">Vela Aromática Bailarina</option>
+                <option value="Difusor de Ambiente Ballet" data-material="Essência floral e varetas de madeira.">Difusor de Ambiente Ballet</option>
+                <option value="Almofada Decorativa Bailarina" data-material="Poliéster e enchimento de fibra siliconada.">Almofada Decorativa Bailarina</option>
+                <option value="Manta Rosa Ballet" data-material="Microfibra macia.">Manta Rosa Ballet</option>
+                <option value="Pantufa de Bailarina" data-material="Plush e solado antiderrapante.">Pantufa de Bailarina</option>
+                <option value="Kit Presente Infantil Bailarina" data-material="Caixa com tutu, tiara e mini sapatilha.">Kit Presente Infantil Bailarina</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="descricao" class="form-label">Descrição</label>
+            <textarea class="form-control" id="descricao" rows="3"
+                      th:field="*{descricao}"
+                      placeholder="O material do produto aparecerá aqui..."
+                      readonly> </textarea>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="preco" class="form-label">Preço (R$)</label>
+                <input type="number" class="form-control" id="preco"
+                       th:field="*{preco}" step="0.01" min="0" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="quantidadeEmEstoque" class="form-label">Quantidade</label>
+                <input type="number" class="form-control" id="quantidadeEmEstoque"
+                       th:field="*{quantidadeEmEstoque}" min="0" required>
+            </div>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-rosa-primary btn-lg">
+                Salvar Produto
+            </button>
+            <a th:href="@{/produtos}" class="btn btn-rosa-secondary btn-lg">
+                Cancelar (Voltar para Lista)
+            </a>
+        </div>
+    </form>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+<script>
+    $(document).ready(function() {
+
+        // 1. Ativa o Select2
+        const $selectNome = $('#nome');
+        $selectNome.select2();
+
+        // 2. Adiciona o "ouvinte" de mudança
+        $selectNome.on('change', function() {
+            const selectedOption = $(this).find('option:selected');
+            const material = selectedOption.data('material');
+            $('#descricao').val(material);
+        });
+    });
+</script>
+
+</body>
+</html>
